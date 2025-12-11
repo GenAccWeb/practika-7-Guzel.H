@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Сладкоежка</title>
+  <link rel="stylesheet" href="AA.css">
+  <!-- Font Awesome для иконок -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- Иконка корзины -->
+  <a href="#" class="cart-btn" id="open-cart">
+    🛒
+    <span class="cart-count" id="cart-count">0</span>
+  </a>
+
+  <div class="container">
+    <header>
+      <div class="nav-buttons">
+        <a href="#cakes" class="btn">Наши торты</a>
+        <a href="#order" class="btn">Заказать</a>
+        <a href="#order1" class="btn">Связаться</a>
+      </div>
+    </header>
+
+    <div class="hero">
+      <h1>Сладкоежка</h1>
+      <p class="subtitle">Торты на заказ в «Сладкоежка» — идеальное и недорогое решение для вашего праздника</p>
+    </div>
+
+    <!-- Каталог тортов -->
+    <section id="cakes">
+      <h2>Популярные торты</h2>
+      <div class="cakes-grid" id="cakes-container"></div>
+    </section>
+
+    <!-- Форма заказа -->
+    <section id="order">
+      <h2>Или оформите индивидуальный заказ</h2>
+      <form id="custom-order-form">
+        <div class="form-group">
+          <label for="name">Ваше имя</label>
+          <input type="text" id="name" name="name" required placeholder="Например, Марина">
+        </div>
+        <div class="form-group">
+          <label for="phone">Телефон</label>
+          <input type="tel" id="phone" name="phone" required placeholder="+7 (999) 123-45-67">
+        </div>
+        <div class="form-group">
+          <label for="product">Что хотите заказать?</label>
+          <select id="product" name="product" required>
+            <option value="">— Выберите —</option>
+            <option value="cake">Торт</option>
+            <option value="cupcakes">Капкейки</option>
+            <option value="pastries">Пирожные</option>
+            <option value="cookies">Печенье</option>
+            <option value="other">Другое</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="date">Дата получения</label>
+          <input type="date" id="date" name="date" required>
+        </div>
+        <div class="form-group">
+          <label for="comment">Комментарий</label>
+          <textarea id="comment" name="comment" placeholder="Надпись на торте, количество порций и т.д."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Отправить запрос</button>
+      </form>
+    </section>
+
+    <!-- Контакты -->
+    <section class="section contacts" id="order1">
+      <div class="section-title">
+        <h2>Контакты</h2>
+      </div>
+      <div class="contacts-content">
+        <div class="contact-info">
+          <h3>Наши контакты</h3>
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div>
+                <p><strong>Адрес:</strong> г. Йошкар-Ола, ул. Ленина, д. 55</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-phone"></i>
+              </div>
+              <div>
+                <p><strong>Телефон:</strong> 8 (800) 555-55-55</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div>
+                <p><strong>Email:</strong> info@sladkojezhka.ru</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-clock"></i>
+              </div>
+              <div>
+                <p><strong>Режим работы:</strong> Пн-Пт: 8:00–22:00, Сб-Вс: 10:00–20:00</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div> <!-- закрываем .container -->
+
+  <!-- Footer вне контейнера основного контента -->
+  <footer>
+    <div class="container">
+      <p>© 2025 Кондитерская «Сладкоежка». Все права защищены.</p>
+    </div>
+  </footer>
+
+  <!-- Модальное окно корзины -->
+  <div id="cart-modal">
+    <div class="cart-content">
+      <div class="cart-header">
+        <h3>Ваша корзина</h3>
+        <span class="close-cart" id="close-cart">&times;</span>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-total" id="cart-total">Итого: 0 ₽</div>
+      <button class="checkout-btn" id="checkout">Оформить заказ</button>
+    </div>
+  </div>
+
+  <script>
+    // Данные о тортах
+    const cakes = [
+      { id: 1, name: "Набор эклеров с сырным кремом 250г /5шт", desc: "Тающая текстура, сливочный вкус, знакомый с детства, и легкий аромат ванили. ", price: 500, img: "эклеры.png" },
+      { id: 2, name: "Торт Молочная девочка", desc: "Насладитесь неповторимым вкусом классического десерта", price: 2200, img: "молочная девочка.jpg" },
+      { id: 3, name: "Торт Сметанно-медовый", desc: "Это сочетание бисквитных коржей на меду и лёгкого сметанного крема", price: 2800, img: "медовик.jpg" },
+      { id: 4, name: "Торт Шоколадно-молочная девочка", desc: "Торт украшен свежими ягодами и каплями шоколада", price: 2500, img: "Ш.молочная девочка.webp" },
+      { id: 4, name: "Торт Клубника-пломбир", desc: "Нежный торт по вкусу напоминающий мороженое пломбир", price: 2200, img: "Клубника-пломбир.png" },
+    ];
+
+    let cart = [];
+
+    const container = document.getElementById('cakes-container');
+    cakes.forEach(cake => {
+      const card = document.createElement('div');
+      card.className = 'cake-card';
+      card.innerHTML = `
+        <img src="${cake.img}" alt="${cake.name}" class="cake-img">
+        <div class="cake-info">
+          <div class="cake-title">${cake.name}</div>
+          <div class="cake-desc">${cake.desc}</div>
+          <div class="cake-price">${cake.price} ₽</div>
+          <button class="add-to-cart" data-id="${cake.id}">В корзину</button>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+
+    container.addEventListener('click', (e) => {
+      if (e.target.classList.contains('add-to-cart')) {
+        const id = +e.target.dataset.id;
+        const cake = cakes.find(c => c.id === id);
+        const existing = cart.find(i => i.id === id);
+        if (existing) {
+          existing.quantity++;
+        } else {
+          cart.push({ ...cake, quantity: 1 });
+        }
+        updateCart();
+      }
+    });
+
+    function updateCart() {
+      document.getElementById('cart-count').textContent = cart.reduce((s, i) => s + i.quantity, 0);
+    }
+
+    document.getElementById('open-cart').addEventListener('click', (e) => {
+      e.preventDefault();
+      renderCartModal();
+      document.getElementById('cart-modal').style.display = 'block';
+    });
+
+    document.getElementById('close-cart').addEventListener('click', () => {
+      document.getElementById('cart-modal').style.display = 'none';
+    });
+
+    function renderCartModal() {
+      const itemsEl = document.getElementById('cart-items');
+      const totalEl = document.getElementById('cart-total');
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = '<div class="empty-cart">Корзина пуста</div>';
+        totalEl.textContent = 'Итого: 0 ₽';
+        return;
+      }
+
+      let total = 0;
+      itemsEl.innerHTML = '';
+
+      cart.forEach(item => {
+        const sum = item.price * item.quantity;
+        total += sum;
+
+        const itemEl = document.createElement('div');
+        itemEl.className = 'cart-item';
+        itemEl.innerHTML = `
+          <div>
+            <div>${item.name}</div>
+            <div style="margin-top: 8px; display: flex; align-items: center; gap: 10px;">
+              <button class="qty-btn" data-id="${item.id}" data-action="dec">–</button>
+              <span>${item.quantity}</span>
+              <button class="qty-btn" data-id="${item.id}" data-action="inc">+</button>
+            </div>
+          </div>
+          <div>${sum} ₽</div>
+        `;
+        itemsEl.appendChild(itemEl);
+      });
+
+      totalEl.textContent = `Итого: ${total} ₽`;
+    }
+
+    document.getElementById('cart-items').addEventListener('click', (e) => {
+      if (e.target.classList.contains('qty-btn')) {
+        const id = +e.target.dataset.id;
+        const action = e.target.dataset.action;
+        const item = cart.find(i => i.id === id);
+
+        if (!item) return;
+
+        if (action === 'inc') {
+          item.quantity++;
+        } else if (action === 'dec') {
+          if (item.quantity > 1) {
+            item.quantity--;
+          } else {
+            cart = cart.filter(i => i.id !== id);
+          }
+        }
+
+        renderCartModal();
+        updateCart();
+      }
+    });
+
+    document.getElementById('checkout').addEventListener('click', () => {
+      if (cart.length === 0) {
+        alert('Корзина пуста!');
+        return;
+      }
+      const total = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+      alert(`Спасибо! Ваш заказ на ${total} ₽ принят (демо).`);
+      cart = [];
+      updateCart();
+      document.getElementById('cart-modal').style.display = 'none';
+    });
+
+    document.getElementById('custom-order-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      alert(`Спасибо, ${name}! Мы свяжемся с вами для уточнения заказа (демо).`);
+      document.getElementById('custom-order-form').reset();
+    });
+
+    window.addEventListener('click', (e) => {
+      if (e.target.id === 'cart-modal') {
+        document.getElementById('cart-modal').style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
